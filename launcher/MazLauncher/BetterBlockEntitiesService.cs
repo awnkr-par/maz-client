@@ -165,7 +165,7 @@ public sealed class BetterBlockEntitiesService
         {
             using var archive = ZipFile.OpenRead(path);
             var metadata = archive.Entries.FirstOrDefault(entry =>
-                string.Equals(entry.FullName.Replace('\\\\', '/'), "fabric.mod.json", StringComparison.OrdinalIgnoreCase));
+                string.Equals(entry.FullName.Replace('\\', '/'), "fabric.mod.json", StringComparison.OrdinalIgnoreCase));
             if (metadata == null || metadata.Length == 0) return false;
             using var stream = metadata.Open();
             using var doc = JsonDocument.Parse(stream);
