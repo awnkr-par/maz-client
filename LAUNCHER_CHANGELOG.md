@@ -1,3 +1,7 @@
+## 0.6.84
+
+- Fix Sodium selection ordering: explicitly prioritize the compatible 26.2 beta over older stable releases in both the launcher and installer bundler.
+
 ## 0.6.83
 
 - Fix Minecraft 26.2 Sodium selection so the compatible 0.9.4-beta.1 Fabric build is installed instead of 0.9.2.
