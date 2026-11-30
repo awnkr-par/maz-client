@@ -1,3 +1,9 @@
+## 0.6.82
+
+- Add Borderless Fullscreen to the managed Minecraft 26.2 and 1.21.11 Fabric mod stack.
+- Automatically install and validate the client-side mod so Minecraft stays visible when focus moves to another monitor.
+- Include the mod in cache validation and the launcher's Mods tab for individual enable/disable control.
+
 ## 0.6.81
 
 - Fix MazClient cloud auto-update when an older version remains selected in the launcher.
