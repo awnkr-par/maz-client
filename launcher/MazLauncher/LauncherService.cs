@@ -52,6 +52,7 @@ public sealed class LauncherService
         ("tiertagger", "tiertagger"),
         ("statuseffecttimer", "statuseffecttimer"),
         ("multi-key-bindings", "multi-key-bindings"),
+        ("borderless-fullscreen", "BorderlessFullscreen-"),
         ("cloth-config", "cloth-config"),
         ("moreculling", "moreculling"),
         ("zconfig", "zconfig"),
@@ -221,6 +222,7 @@ public sealed class LauncherService
         var immediatelyFastPresent = HasManagedMod(modsDir, "ImmediatelyFast-");
         var entityCullingPresent = HasManagedMod(modsDir, "entityculling-");
         var ferriteCorePresent = HasManagedMod(modsDir, "ferritecore-");
+        var borderlessFullscreenPresent = HasManagedMod(modsDir, "BorderlessFullscreen-");
         var mazCurrent = string.Equals(mazMarker, latestMaz, StringComparison.OrdinalIgnoreCase)
                          && string.Equals(installedMazVersion, latestMaz, StringComparison.OrdinalIgnoreCase)
                          && File.Exists(mazJar)
@@ -228,7 +230,8 @@ public sealed class LauncherService
                          && voiceChatPresent
                          && immediatelyFastPresent
                          && entityCullingPresent
-                         && ferriteCorePresent;
+                         && ferriteCorePresent
+                         && borderlessFullscreenPresent;
 
         if (mazCurrent)
         {
@@ -460,7 +463,9 @@ public sealed class LauncherService
         if (fileName.StartsWith(RecordablePrefix, StringComparison.OrdinalIgnoreCase)) return "Record-able";
         foreach (var mod in ExpandedManagedMods)
             if (fileName.StartsWith(mod.Prefix, StringComparison.OrdinalIgnoreCase))
-                return mod.Slug.Replace('-', ' ');
+                return string.Equals(mod.Slug, "borderless-fullscreen", StringComparison.OrdinalIgnoreCase)
+                    ? "Borderless Fullscreen"
+                    : mod.Slug.Replace('-', ' ');
         foreach (var (prefix, name) in new (string Prefix, string Name)[] {
             ("maz-client", "MazClient"), ("fabric-api-", "Fabric API"),
             ("sodium-", "Sodium"), ("lithium-", "Lithium"),
