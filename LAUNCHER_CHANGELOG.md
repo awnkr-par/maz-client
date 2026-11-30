@@ -1,3 +1,8 @@
+## 0.6.85
+
+- Prevent Better Block Entities from being installed for Minecraft 26.2 because its available build conflicts with required Sodium 0.9.4-beta.1.
+- Remove cached Better Block Entities JARs from existing 26.2 profiles before launch so the conflict is cleared automatically.
+
 ## 0.6.84
 
 - Fix Sodium selection ordering: explicitly prioritize the compatible 26.2 beta over older stable releases in both the launcher and installer bundler.

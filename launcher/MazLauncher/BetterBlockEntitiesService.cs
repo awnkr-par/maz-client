@@ -24,6 +24,26 @@ public sealed class BetterBlockEntitiesService
         var modsDir = Path.Combine(DataRoot, "installations", "mazclient", SafeName(mazClientVersion), "mods");
         Directory.CreateDirectory(modsDir);
 
+        // Better Block Entities 1.3.9 for Minecraft 26.2 explicitly targets Sodium
+        // 0.9.0-0.9.2. MazClient now requires Sodium 0.9.4-beta.1 for Borderless
+        // Fullscreen and the rest of its 26.2 optimization stack, so these cannot
+        // coexist. Do not install BBE for this profile, and remove any cached copy
+        // from prior launcher versions before Fabric scans the mods directory.
+        if (string.Equals(LauncherService.MinecraftVersion, "26.2", StringComparison.OrdinalIgnoreCase))
+        {
+            foreach (var jar in Directory.EnumerateFiles(modsDir, "*.jar", SearchOption.TopDirectoryOnly))
+            {
+                if (IsBetterBlockEntitiesJar(jar))
+                {
+                    TryDelete(jar);
+                    log?.Invoke("Removed Better Block Entities: its Minecraft 26.2 build is incompatible with the required Sodium 0.9.4-beta.1");
+                }
+            }
+
+            TryDelete(Path.Combine(modsDir, MarkerName));
+            return;
+        }
+
         var markerPath = Path.Combine(modsDir, MarkerName);
         var cachedName = ReadMarker(markerPath);
         var cachedPath = string.IsNullOrWhiteSpace(cachedName) ? string.Empty : Path.Combine(modsDir, cachedName);
@@ -135,6 +155,26 @@ public sealed class BetterBlockEntitiesService
                     && IsValidFabricModJar(cachedPath))
         {
             log?.Invoke("Using validated cached Better Block Entities while offline");
+        }
+    }
+
+    private static bool IsBetterBlockEntitiesJar(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path)) return false;
+        try
+        {
+            using var archive = ZipFile.OpenRead(path);
+            var metadata = archive.Entries.FirstOrDefault(entry =>
+                string.Equals(entry.FullName.Replace('\\', '/'), "fabric.mod.json", StringComparison.OrdinalIgnoreCase));
+            if (metadata == null || metadata.Length == 0) return false;
+            using var stream = metadata.Open();
+            using var doc = JsonDocument.Parse(stream);
+            return doc.RootElement.TryGetProperty("id", out var id)
+                   && string.Equals(id.GetString(), "betterblockentities", StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            return false;
         }
     }
 
