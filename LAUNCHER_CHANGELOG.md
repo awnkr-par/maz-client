@@ -1,3 +1,9 @@
+## 0.6.83
+
+- Fix Minecraft 26.2 Sodium selection so the compatible 0.9.4-beta.1 Fabric build is installed instead of 0.9.2.
+- Bundle Sodium in the Windows installer and allow the required beta channel for this specific dependency.
+- Refresh existing installations when the compatible Sodium build is missing from the managed-mod cache.
+
 ## 0.6.82
 
 - Add Borderless Fullscreen to the managed Minecraft 26.2 and 1.21.11 Fabric mod stack.

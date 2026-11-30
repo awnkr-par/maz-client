@@ -223,6 +223,7 @@ public sealed class LauncherService
         var entityCullingPresent = HasManagedMod(modsDir, "entityculling-");
         var ferriteCorePresent = HasManagedMod(modsDir, "ferritecore-");
         var borderlessFullscreenPresent = HasManagedMod(modsDir, "BorderlessFullscreen-");
+        var sodiumCompatiblePresent = HasManagedMod(modsDir, "sodium-fabric-0.9.4-beta.1+mc26.2");
         var mazCurrent = string.Equals(mazMarker, latestMaz, StringComparison.OrdinalIgnoreCase)
                          && string.Equals(installedMazVersion, latestMaz, StringComparison.OrdinalIgnoreCase)
                          && File.Exists(mazJar)
@@ -231,7 +232,8 @@ public sealed class LauncherService
                          && immediatelyFastPresent
                          && entityCullingPresent
                          && ferriteCorePresent
-                         && borderlessFullscreenPresent;
+                         && borderlessFullscreenPresent
+                         && sodiumCompatiblePresent;
 
         if (mazCurrent)
         {
@@ -1090,7 +1092,15 @@ public sealed class LauncherService
             JsonElement? selectedVersion = null;
             foreach (var version in versions.EnumerateArray())
             {
-                if (version.TryGetProperty("version_type", out var type) && string.Equals(type.GetString(), "release", StringComparison.OrdinalIgnoreCase)) { selectedVersion = version; break; }
+                if (!version.TryGetProperty("version_type", out var type)) continue;
+                var channel = type.GetString();
+                var isStableRelease = string.Equals(channel, "release", StringComparison.OrdinalIgnoreCase);
+                // Sodium 26.2's current compatible build is published as a beta.
+                // Prefer the newest compatible beta instead of silently retaining 0.9.2.
+                var isRequiredSodiumBeta = string.Equals(projectSlug, "sodium", StringComparison.OrdinalIgnoreCase)
+                                          && string.Equals(minecraftVersion, MinecraftVersion, StringComparison.OrdinalIgnoreCase)
+                                          && string.Equals(channel, "beta", StringComparison.OrdinalIgnoreCase);
+                if (isStableRelease || isRequiredSodiumBeta) { selectedVersion = version; break; }
             }
             if (selectedVersion == null) throw new InvalidOperationException($"No release build of {projectSlug} was found for Minecraft {minecraftVersion} on Fabric.");
             var files = selectedVersion.Value.GetProperty("files");
