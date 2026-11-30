@@ -103,6 +103,7 @@ jobs:
             @{ Slug = 'ukus-armor-hud'; Prefix = 'armor-hud' },
             @{ Slug = 'statuseffecttimer'; Prefix = 'statuseffecttimer' },
             @{ Slug = 'multi-key-bindings'; Prefix = 'multi-key-bindings' },
+            @{ Slug = 'borderless-fullscreen'; Prefix = 'BorderlessFullscreen-' },
             @{ Slug = 'cloth-config'; Prefix = 'cloth-config' },
             @{ Slug = 'moreculling'; Prefix = 'moreculling' },
             @{ Slug = 'zconfig'; Prefix = 'zconfig' },
