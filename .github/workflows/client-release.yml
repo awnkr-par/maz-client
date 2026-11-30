@@ -131,9 +131,16 @@ jobs:
                 Start-Sleep -Seconds (2 * $attempt)
               }
             }
-            $version = $versions | Where-Object {
-              $_.version_type -eq 'release' -or ($mod.AllowBeta -and $_.version_type -eq 'beta')
-            } | Select-Object -First 1
+            if ($mod.AllowBeta) {
+              # Prefer the compatible Sodium beta over older stable releases.
+              $version = $versions | Where-Object { $_.version_type -eq 'beta' } | Select-Object -First 1
+              if (-not $version) {
+                $version = $versions | Where-Object { $_.version_type -eq 'release' } | Select-Object -First 1
+              }
+            }
+            else {
+              $version = $versions | Where-Object { $_.version_type -eq 'release' } | Select-Object -First 1
+            }
             if (-not $version) { throw "No Fabric 26.2 release found for required mod $($mod.Slug)." }
             $file = $version.files | Where-Object { $_.primary -eq $true } | Select-Object -First 1
             if (-not $file) { $file = $version.files | Select-Object -First 1 }
