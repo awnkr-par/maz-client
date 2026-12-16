@@ -1,3 +1,13 @@
+## 1.11.4 (Minecraft 1.21.11 compatibility build)
+
+### Release
+- Publish the dedicated Minecraft 1.21.11 build under the MazClient 1.11.4 version line.
+- Keep the Minecraft 1.21.11 toolchain isolated from the Minecraft 26.2 build: Java 21, Fabric Loader 0.19.5, and Fabric API 0.141.1+1.21.11.
+- The published JAR is named `maz-client-1.21.11-1.11.4.jar`; the compatibility release is tagged `mc-1.21.11-v1.11.4`.
+
+### Compatibility notes
+- This release is built from the dedicated 1.21.11 compatibility code line. It does not replace or modify the Minecraft 26.2 release.
+
 ## 1.11.0
 
 ### True live ping measurement
