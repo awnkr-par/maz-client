@@ -1,9 +1,17 @@
+## 1.11.6
+
+### Chunk and menu fixes
+- FPS Booster uses Minecraft's threaded chunk-section rebuild mode while enabled, avoiding forced render-thread blocking for nearby rebuilds; the player's original Chunk Builder setting is restored when disabled.
+- FPS Booster never changes render distance or simulation distance; player-selected values remain untouched.
+- Fixed FPS Booster's module switch so it enables/disables the module instead of opening settings.
+- Module switches toggle modules, while clicking module names opens their details/settings screen.
+- FPS Booster's distance readouts are informational only.
+
 ## 1.11.5
 
 ### FPS and HUD
-- FPS Booster now caps render distance at 8 chunks and simulation distance at 5 chunks while enabled, reducing rendering and world simulation workload alongside its existing optimizations.
-- The exact render and simulation distance values from before enabling FPS Booster are restored when it is disabled.
-- The MAX FPS preset applies the same reversible distance limits.
+- FPS Booster reduces entity rendering and particle workload, disables VSync while enabled, and restores the player's prior VSync preference when disabled.
+- Render distance and simulation distance are not changed by FPS Booster.
 - Simplified the Ping HUD to show only the current server-reported ping in milliseconds.
 
 ## 1.11.4

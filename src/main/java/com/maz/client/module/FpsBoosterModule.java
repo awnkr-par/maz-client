@@ -2,8 +2,8 @@ package com.maz.client.module;
 
 import com.maz.client.MazClient;
 import com.maz.client.config.ClientConfig;
-import com.maz.client.gui.FpsBoosterScreen;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.PrioritizeChunkUpdates;
 
 import java.util.Properties;
 
@@ -17,8 +17,7 @@ public class FpsBoosterModule extends Module {
     private Double previousEntityDistanceScaling;
     private Boolean previousEntityShadows;
     private Boolean previousVsync;
-    private Integer previousRenderDistance;
-    private Integer previousSimulationDistance;
+    private PrioritizeChunkUpdates previousChunkBuilderMode;
 
     private int entityDistancePercent = 50;
     private int particleKeepEvery = 16;
@@ -28,11 +27,6 @@ public class FpsBoosterModule extends Module {
         super("FPS Booster", ModuleCategory.PERFORMANCE);
     }
 
-    @Override
-    public void toggle() {
-        Minecraft client = Minecraft.getInstance();
-        client.gui.setScreen(new FpsBoosterScreen(client.gui.screen()));
-    }
 
     public int getEntityDistancePercent() {
         return entityDistancePercent;
@@ -81,8 +75,7 @@ public class FpsBoosterModule extends Module {
         previousEntityDistanceScaling = client.options.entityDistanceScaling().get();
         previousEntityShadows = client.options.entityShadows().get();
         previousVsync = client.options.enableVsync().get();
-        previousRenderDistance = client.options.renderDistance().get();
-        previousSimulationDistance = client.options.simulationDistance().get();
+        previousChunkBuilderMode = client.options.prioritizeChunkUpdates().get();
 
         applyProfile();
     }
@@ -99,11 +92,9 @@ public class FpsBoosterModule extends Module {
         }
 
         if (previousVsync != null) client.options.enableVsync().set(previousVsync);
-        if (previousRenderDistance != null) client.options.renderDistance().set(previousRenderDistance);
-        if (previousSimulationDistance != null) client.options.simulationDistance().set(previousSimulationDistance);
+        if (previousChunkBuilderMode != null) client.options.prioritizeChunkUpdates().set(previousChunkBuilderMode);
         previousVsync = null;
-        previousRenderDistance = null;
-        previousSimulationDistance = null;
+        previousChunkBuilderMode = null;
         previousEntityDistanceScaling = null;
         previousEntityShadows = null;
     }
@@ -123,10 +114,9 @@ public class FpsBoosterModule extends Module {
         // VSync can impose a refresh-rate ceiling even with an unlimited FPS setting.
         // Restore the player's original preference when the booster is disabled.
         client.options.enableVsync().set(false);
-        int baseRenderDistance = previousRenderDistance != null ? previousRenderDistance : client.options.renderDistance().get();
-        int baseSimulationDistance = previousSimulationDistance != null ? previousSimulationDistance : client.options.simulationDistance().get();
-        client.options.renderDistance().set(Math.min(baseRenderDistance, 8));
-        client.options.simulationDistance().set(Math.min(baseSimulationDistance, 5));
+        // Compile rebuilt chunk sections on worker threads rather than forcing nearby
+        // rebuilds to block the render thread. Preserve and restore the user's choice.
+        client.options.prioritizeChunkUpdates().set(PrioritizeChunkUpdates.NONE);
     }
 
     private void settingsChanged() {
@@ -147,6 +137,7 @@ public class FpsBoosterModule extends Module {
         String prefix = "fpsBooster.";
         properties.remove(prefix + "preset");
         properties.remove(prefix + "simulationDistance");
+        properties.remove(prefix + "renderDistance");
         properties.setProperty(prefix + "entityDistancePercent", Integer.toString(entityDistancePercent));
         properties.setProperty(prefix + "particleKeepEvery", Integer.toString(particleKeepEvery));
         properties.setProperty(prefix + "entityShadows", Boolean.toString(entityShadows));

@@ -244,8 +244,14 @@ public class MazMenuScreen extends Screen {
                 if (!isVisibleModule(module) || groupFor(module) != group) continue;
 
                 if (event.x() >= contentLeft && event.x() <= right - 20
-                        && event.y() >= moduleY && event.y() <= moduleY + 30) {
-                    module.toggle();
+                        && event.y() >= moduleY && event.y() <= moduleY + 30
+                        && event.y() >= viewportTop && event.y() <= viewportBottom) {
+                    // The switch toggles; the module name opens its details/settings screen.
+                    if (event.x() >= right - 76) {
+                        module.toggle();
+                    } else {
+                        Minecraft.getInstance().gui.setScreen(new ModuleDetailsScreen(this, module));
+                    }
                     return true;
                 }
                 moduleY += ROW_HEIGHT;
