@@ -1,3 +1,12 @@
+## 1.11.7
+
+### Client tick overhead
+- Cache the currently enabled modules in an immutable snapshot that is rebuilt only when a module is registered or toggled.
+- The 20 Hz module tick loop now visits active modules only instead of scanning every registered module and checking disabled state.
+- Preserve enabled-state checks during iteration so a module disabled earlier in the same tick is not ticked afterward.
+- No changes to render distance, simulation distance, graphics settings, module behavior, or launcher version.
+- This is a targeted CPU-side reduction; measured FPS gains have not yet been established.
+
 ## 1.11.6
 
 ### Chunk and menu fixes
