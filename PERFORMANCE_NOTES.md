@@ -4,6 +4,8 @@ This file tracks performance work that should be benchmarked before being promot
 
 ## Current internal hot-path work
 
+- Module ticking uses an immutable snapshot of enabled modules, rebuilt on registration/state changes instead of scanning all registered modules every client tick.
+
 - O(1) module lookup instead of per-frame list scans.
 - Cached particle-hook module references.
 - Allocation-free default HUD position lookup.

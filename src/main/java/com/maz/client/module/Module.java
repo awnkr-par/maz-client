@@ -67,6 +67,9 @@ public abstract class Module {
             onDisable();
         }
 
+        // Keep the manager's immutable active-module snapshot in sync. This moves
+        // module-list filtering out of the 20 Hz tick loop and onto state changes.
+        MazClient.MODULE_MANAGER.onModuleStateChanged(this);
         ClientConfig.save(MazClient.MODULE_MANAGER);
     }
 
