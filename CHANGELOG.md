@@ -1,3 +1,11 @@
+## 1.11.5
+
+### FPS and HUD
+- FPS Booster now caps render distance at 8 chunks and simulation distance at 5 chunks while enabled, reducing rendering and world simulation workload alongside its existing optimizations.
+- The exact render and simulation distance values from before enabling FPS Booster are restored when it is disabled.
+- The MAX FPS preset applies the same reversible distance limits.
+- Simplified the Ping HUD to show only the current server-reported ping in milliseconds.
+
 ## 1.11.4
 
 - Fix Ping HUD showing misleading near-zero latency while actual Minecraft server latency is high.

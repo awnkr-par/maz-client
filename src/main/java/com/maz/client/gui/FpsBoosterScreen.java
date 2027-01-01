@@ -27,7 +27,7 @@ public class FpsBoosterScreen extends Screen {
         g.fill(l-1,t-1,r+1,b+1,BORDER); g.fill(l,t,r,b,PANEL);
         g.fill(l+22,t+20,l+64,t+62,ACCENT); g.centeredText(font,"FPS",l+43,t+36,0xFFFFFFFF);
         g.text(font,"FPS Booster Tuning",l+78,t+24,TEXT,false);
-        g.text(font,"Direct controls only. Render and simulation distance stay player-controlled.",l+78,t+42,MUTED,false);
+        g.text(font,"While enabled: render max 8, simulation max 5 chunks.",l+78,t+42,MUTED,false);
         boolean en=booster!=null&&booster.isEnabled(); g.fill(r-130,t+24,r-22,t+52,en?SUCCESS:DANGER); g.centeredText(font,en?"ENABLED":"DISABLED",r-76,t+34,0xFFFFFFFF);
 
         g.text(font,"Minecraft Settings",l+22,t+82,TEXT,false);
@@ -46,7 +46,7 @@ public class FpsBoosterScreen extends Screen {
     }
 
     private void readonly(GuiGraphicsExtractor g,int l,int r,int y,String label,String val){
-        g.fill(l,y,r,y+30,PANEL2);g.fill(l,y,l+3,y+30,BORDER);g.text(font,label,l+10,y+11,TEXT,false);g.text(font,"Minecraft controlled",r-270,y+11,MUTED,false);g.text(font,val,r-130,y+11,MUTED,false);
+        g.fill(l,y,r,y+30,PANEL2);g.fill(l,y,l+3,y+30,BORDER);g.text(font,label,l+10,y+11,TEXT,false);g.text(font,"FPS Booster limit",r-270,y+11,MUTED,false);g.text(font,val,r-130,y+11,MUTED,false);
     }
     private void value(GuiGraphicsExtractor g,int l,int r,int y,String label,String val){g.fill(l,y,r,y+30,PANEL2);g.fill(l,y,l+3,y+30,ACCENT);g.text(font,label,l+10,y+11,TEXT,false);g.text(font,val,r-190,y+11,MUTED,false);g.fill(r-66,y+4,r-38,y+26,BORDER);g.centeredText(font,"-",r-52,y+10,TEXT);g.fill(r-32,y+4,r-4,y+26,BORDER);g.centeredText(font,"+",r-18,y+10,TEXT);}
     private void toggle(GuiGraphicsExtractor g,int l,int r,int y,String label,boolean en){g.fill(l,y,r,y+30,PANEL2);g.fill(l,y,l+3,y+30,ACCENT);g.text(font,label,l+10,y+11,TEXT,false);g.fill(r-74,y+5,r-4,y+25,en?SUCCESS:DANGER);g.centeredText(font,en?"ON":"OFF",r-39,y+11,0xFFFFFFFF);}
